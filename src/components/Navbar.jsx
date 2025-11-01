@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { cn } from "../lib/utils";
 import { LuMenu, LuX } from "react-icons/lu";
+import ThemeToggle from "./ThemeToggle";
 
 const navItems = [
   { name: "Home", href: "#hero" },
@@ -87,6 +88,8 @@ const Navbar = () => {
                 {item.name}
               </a>
             ))}
+
+            <ThemeToggle mobileOnly position="bottom-right" />
           </div>
         </div>
       </div>

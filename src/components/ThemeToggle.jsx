@@ -2,7 +2,11 @@ import { useEffect, useState } from "react";
 import { cn } from "../lib/utils";
 import { LuMoon, LuSun } from "react-icons/lu";
 
-const ThemeToggle = () => {
+const ThemeToggle = ({
+  className = "",
+  position = "top-right",
+  mobileOnly = false,
+}) => {
   const [isDarkMode, setIsDarkMode] = useState(true);
 
   useEffect(() => {
@@ -28,12 +32,21 @@ const ThemeToggle = () => {
     }
   };
 
+  // Define position presets
+  const positionClasses = {
+    "top-right": "top-4 right-4",
+    "bottom-left": "bottom-4 left-4",
+    "bottom-right": "bottom-5 right-5",
+  };
+
   return (
     <button
       onClick={toggleTheme}
       className={cn(
-        "fixed top-4 right-4 z-50 rounded-full p-2 max-sm:hidden",
-        "cursor-pointer transition-colors duration-300 hover:bg-primary/20 focus:outline-hidden",
+        "fixed z-50 rounded-full p-2 transition-colors duration-300 hover:bg-primary/20 focus:outline-hidden",
+        positionClasses[position],
+        mobileOnly ? "md:hidden" : "max-md:hidden",
+        className,
       )}
     >
       {isDarkMode ? (

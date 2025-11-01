@@ -18,7 +18,7 @@ const AboutSection = () => {
             </h3>
 
             <p className="text-muted-foreground">
-              I’m a final-year Computer Science student passionate about
+              I'm a final-year Computer Science student passionate about
               building meaningful digital experiences. My focus is on creating
               intuitive web applications and exploring how intelligent systems
               can solve real-world problems.
@@ -47,15 +47,15 @@ const AboutSection = () => {
           </div>
           <div className="grid grid-cols-1 gap-6">
             <div className="gradient-border card-hover p-6">
-              <div className="flex items-start gap-4">
+              <div className="flex flex-col items-center gap-4 md:flex-row md:items-start">
                 <div className="rounded-full bg-primary/10 p-3">
                   <LuCodeXml className="h-6 w-6 text-primary" />
                 </div>
                 <div className="text-left">
-                  <h4 className="text-lg font-semibold">
+                  <h4 className="text-center text-lg font-semibold md:text-left">
                     Full-Stack Development
                   </h4>
-                  <p className="text-muted-foreground">
+                  <p className="text-center text-muted-foreground md:text-left">
                     Crafting responsive, accessible, and performance-optimized
                     web applications using modern frameworks like React,
                     Tailwind CSS, and PHP/Bootstrap.
@@ -64,15 +64,15 @@ const AboutSection = () => {
               </div>
             </div>
             <div className="gradient-border card-hover p-6">
-              <div className="flex items-start gap-4">
+              <div className="flex flex-col items-center gap-4 md:flex-row md:items-start">
                 <div className="rounded-full bg-primary/10 p-3">
                   <LuBrain className="h-6 w-6 text-primary" />
                 </div>
                 <div className="text-left">
-                  <h4 className="text-lg font-semibold">
+                  <h4 className="text-center text-lg font-semibold md:text-left">
                     AI & Machine Learning Research
                   </h4>
-                  <p className="text-muted-foreground">
+                  <p className="text-center text-muted-foreground md:text-left">
                     Exploring AI and ML applications, focusing on real-world
                     solutions such as legal automation and urban traffic
                     prediction.
@@ -81,15 +81,15 @@ const AboutSection = () => {
               </div>
             </div>
             <div className="gradient-border card-hover p-6">
-              <div className="flex items-start gap-4">
+              <div className="flex flex-col items-center gap-4 md:flex-row md:items-start">
                 <div className="rounded-full bg-primary/10 p-3">
                   <LuLayers className="h-6 w-6 text-primary" />
                 </div>
                 <div className="text-left">
-                  <h4 className="text-lg font-semibold">
+                  <h4 className="text-center text-lg font-semibold md:text-left">
                     Competitive Programming
                   </h4>
-                  <p className="text-muted-foreground">
+                  <p className="text-center text-muted-foreground md:text-left">
                     Strengthening problem-solving and coding efficiency through
                     regular practice on platforms like Codeforces and Codechef.
                   </p>
