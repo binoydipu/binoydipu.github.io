@@ -33,7 +33,7 @@ const projects = [
 
 const ProjectsSection = () => {
   return (
-    <section id="projects" className="relative px-4 py-24">
+    <section id="projects" className="relative px-2 py-24 sm:px-4">
       <div className="container mx-auto max-w-5xl">
         <h2 className="mb-4 text-center text-3xl font-bold md:text-4xl">
           Featured <span className="text-primary">Projects</span>
@@ -74,7 +74,7 @@ const ProjectsSection = () => {
                   {project.description}
                 </p>
                 <div className="flex items-center">
-                  <div className="flex justify-center w-full space-x-3">
+                  <div className="flex w-full justify-center space-x-3">
                     <Tooltip text="View Demo">
                       <a
                         href={project.demoUrl}

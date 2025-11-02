@@ -38,14 +38,14 @@ const skills = [
 const categories = ["all", "frontend", "backend", "database", "ML", "tools"];
 
 const SkillsSection = () => {
-  const [activeCategory, setActiveCategory] = useState("all");
+  const [activeCategory, setActiveCategory] = useState("frontend");
 
   const filteredSkills = skills.filter(
     (skill) => activeCategory === "all" || skill.category === activeCategory,
   );
 
   return (
-    <section id="skills" className="relative px-4 py-24">
+    <section id="skills" className="relative px-2 py-24 sm:px-4">
       <div className="container mx-auto max-w-5xl">
         <h2 className="mb-12 text-center text-3xl font-bold md:text-4xl">
           My <span className="text-primary"> Skills</span>
@@ -60,7 +60,7 @@ const SkillsSection = () => {
                 "rounded-full px-5 py-2 capitalize transition-colors duration-300",
                 activeCategory === category
                   ? "bg-primary text-primary-foreground"
-                  : "bg-secondary/70 hover:bg-secondary text-foreground",
+                  : "bg-secondary/70 text-foreground hover:bg-secondary",
               )}
             >
               {category}
@@ -77,7 +77,7 @@ const SkillsSection = () => {
               <div className="mb-4 text-left">
                 <h3 className="text-lg font-semibold">{skill.name}</h3>
               </div>
-              <div className="bg-secondary/50 h-2 w-full overflow-hidden rounded-full">
+              <div className="h-2 w-full overflow-hidden rounded-full bg-secondary/50">
                 <div
                   className="h-2 origin-left animate-[grow_1.5s_ease-out] rounded-full bg-primary"
                   style={{ width: skill.level + "%" }}
@@ -85,7 +85,7 @@ const SkillsSection = () => {
               </div>
 
               <div className="mt-1 text-right">
-                <span className="text-muted-foreground text-sm">
+                <span className="text-sm text-muted-foreground">
                   {skill.level}%
                 </span>
               </div>

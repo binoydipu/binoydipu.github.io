@@ -4,7 +4,7 @@ const HeroSection = () => {
   return (
     <section
       id="hero"
-      className="relative flex min-h-screen flex-col items-center justify-center px-4"
+      className="relative flex min-h-screen flex-col items-center justify-center px-2 sm:px-4"
     >
       <div className="z-10 container mx-auto max-w-4xl text-center">
         <div className="space-y-6">

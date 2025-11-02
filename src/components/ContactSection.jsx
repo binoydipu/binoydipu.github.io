@@ -33,7 +33,7 @@ const ContactSection = () => {
   };
 
   return (
-    <section id="contact" className="relative px-4 py-24">
+    <section id="contact" className="relative px-2 py-24 sm:px-4">
       <div className="container mx-auto max-w-5xl">
         <h2 className="mb-4 text-center text-3xl font-bold md:text-4xl">
           Get In <span className="text-primary">Touch</span>

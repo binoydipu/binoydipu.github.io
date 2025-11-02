@@ -24,6 +24,29 @@ const Navbar = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  useEffect(() => {
+    if (isMenuOpen) {
+      document.body.style.overflow = "hidden"; // lock scroll
+    } else {
+      document.body.style.overflow = "auto"; // unlock scroll
+    }
+
+    return () => {
+      document.body.style.overflow = "auto"; // cleanup
+    };
+  }, [isMenuOpen]);
+
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth >= 768) {
+        setIsMenuOpen(false);
+      }
+    };
+
+    window.addEventListener("resize", handleResize);
+    
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
 
   return (
     <nav
@@ -52,46 +75,50 @@ const Navbar = () => {
               {item.name}
             </a>
           ))}
+          <ThemeToggle />
         </div>
 
         {/* mobile nav */}
 
         <button
           onClick={() => setIsMenuOpen((prev) => !prev)}
-          className="z-50 p-2 text-foreground md:hidden"
+          className="z-50 cursor-pointer p-2 text-foreground md:hidden"
           aria-label={isMenuOpen ? "Close Menu" : "Open Menu"}
         >
-          {isMenuOpen ? (
-            <LuX className="h-10 w-10 rounded-full p-2 hover:bg-primary/20" />
-          ) : (
-            <LuMenu size={24} />
-          )}
+          {isMenuOpen ? <LuX size={24} /> : <LuMenu size={24} />}
         </button>
 
-        <div
-          className={cn(
-            "fixed inset-0 z-40 flex flex-col items-center justify-center bg-background/95 backdrop-blur-md",
-            "transition-all duration-300 md:hidden",
-            isMenuOpen
-              ? "pointer-events-auto opacity-100"
-              : "pointer-events-none opacity-0",
-          )}
-        >
-          <div className="flex flex-col space-y-8">
-            {navItems.map((item, key) => (
-              <a
-                href={item.href}
-                key={key}
-                className="nav-link"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                {item.name}
-              </a>
-            ))}
-
-            <ThemeToggle mobileOnly position="bottom-right" />
+        {isMenuOpen ? (
+          <div
+            className={cn(
+              "fixed top-0 left-0 z-40 flex min-h-screen w-screen flex-col items-center justify-center overflow-y-hidden",
+              "bg-background/95 backdrop-blur-md transition-all duration-300 ease-in",
+            )}
+          >
+            <div className="flex flex-col space-y-8">
+              {navItems.map((item, key) => (
+                <a
+                  href={item.href}
+                  key={key}
+                  className="nav-link"
+                  onClick={() => setIsMenuOpen(false)}
+                >
+                  {item.name}
+                </a>
+              ))}
+              <div className="flex items-center justify-center">
+                <ThemeToggle onMobile />
+              </div>
+            </div>
           </div>
-        </div>
+        ) : (
+          <div
+            className={cn(
+              "fixed top-0 left-[-150%] z-40 flex min-h-screen w-screen flex-col items-center justify-center overflow-y-hidden",
+              "bg-background/95 backdrop-blur-md transition-all duration-300 ease-in",
+            )}
+          ></div>
+        )}
       </div>
     </nav>
   );

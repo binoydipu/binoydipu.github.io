@@ -5,7 +5,7 @@ const cv_download_url =
 
 const AboutSection = () => {
   return (
-    <section id="about" className="relative px-4 py-24">
+    <section id="about" className="relative px-2 py-24 sm:px-4">
       <div className="container mx-auto max-w-5xl">
         <h2 className="mb-12 text-center text-3xl font-bold md:text-4xl">
           About <span className="text-primary">Me</span>
@@ -47,7 +47,7 @@ const AboutSection = () => {
           </div>
           <div className="grid grid-cols-1 gap-6">
             <div className="gradient-border card-hover p-6">
-              <div className="flex flex-col items-center gap-4 md:flex-row md:items-start">
+              <div className="flex flex-col items-center gap-3 sm:gap-4 md:flex-row md:items-start">
                 <div className="rounded-full bg-primary/10 p-3">
                   <LuCodeXml className="h-6 w-6 text-primary" />
                 </div>
